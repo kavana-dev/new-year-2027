@@ -36,7 +36,7 @@
 
     .screen {
       position: relative;
-      z-index: 2;
+      z-index: 10;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -49,7 +49,6 @@
       display: flex !important;
     }
 
-    /* SCREEN 0: TAP TO START (UNBLOCKS MUSIC) */
     .start-btn {
       background: linear-gradient(135deg, #ffd700, #ff8c00);
       color: #111;
@@ -69,7 +68,6 @@
       50% { transform: scale(1.07); }
     }
 
-    /* SCREEN 1: COUNTDOWN */
     .subtitle {
       font-size: 1rem;
       letter-spacing: 5px;
@@ -94,7 +92,6 @@
       100% { transform: scale(0.95); opacity: 0.85; }
     }
 
-    /* SCREEN 2: STATUS PHOTO FLASH */
     .status-frame {
       width: 280px;
       height: 360px;
@@ -118,10 +115,9 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* SCREEN 3: FINAL COLLAGE + MESSAGE */
     #finalScreen {
       padding: 22px 18px;
-      background: rgba(18, 12, 36, 0.72);
+      background: rgba(18, 12, 36, 0.75);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1.5px solid rgba(255, 215, 0, 0.4);
@@ -150,7 +146,6 @@
       to { background-position: 200% center; }
     }
 
-    /* 5-PHOTO COLLAGE GRID */
     .collage-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -167,14 +162,12 @@
       border: 1.5px solid rgba(255, 215, 0, 0.5);
     }
 
-    /* Top row: 3 photos (each spans 2 columns) */
     .collage-grid img:nth-child(1),
     .collage-grid img:nth-child(2),
     .collage-grid img:nth-child(3) {
       grid-column: span 2;
     }
 
-    /* Bottom row: 2 wider photos (each spans 3 columns) */
     .collage-grid img:nth-child(4),
     .collage-grid img:nth-child(5) {
       grid-column: span 3;
@@ -218,31 +211,24 @@
 </head>
 <body>
 
-  <!-- BACKGROUND MUSIC (Upload song.mp3 to the same folder) -->
   <audio id="bgMusic" src="song.mp3" loop></audio>
-
-  <!-- FIREWORKS BACKGROUND -->
   <canvas id="fireworksCanvas"></canvas>
 
-  <!-- SCREEN 0: START BUTTON -->
   <div id="startScreen" class="screen active">
-    <button class="start-btn" onclick="startExperience()">✨ Tap to Open 2027 ✨</button>
+    <button id="openBtn" class="start-btn">✨ Tap to Open 2027 ✨</button>
   </div>
 
-  <!-- SCREEN 1: 3-2-1 COUNTDOWN -->
   <div id="countdownScreen" class="screen">
     <div class="subtitle">Get Ready For</div>
     <div id="countdown">3</div>
   </div>
 
-  <!-- SCREEN 2: 6-SECOND STATUS PHOTO FLASH -->
   <div id="flashScreen" class="screen">
     <div class="status-frame">
       <img id="flashImg" src="1.jpg" alt="Memory" />
     </div>
   </div>
 
-  <!-- SCREEN 3: 5-PHOTO COLLAGE + MESSAGE -->
   <div id="finalScreen" class="screen">
     <div class="hny-title">Happy New Year 2027! ✨</div>
 
@@ -261,7 +247,7 @@
       <div class="sign-off">— Yours always</div>
     </div>
 
-    <button class="cracker-btn" onclick="launchBurst()">🎆 Pop More Crackers</button>
+    <button id="moreBtn" class="cracker-btn">🎆 Pop More Crackers</button>
   </div>
 
   <script>
@@ -273,12 +259,10 @@
       document.getElementById(id).classList.add('active');
     }
 
-    function startExperience() {
-      // Play music
+    document.getElementById('openBtn').addEventListener('click', function() {
       const music = document.getElementById('bgMusic');
       music.play().catch(() => {});
 
-      // Start 3-2-1 Countdown
       showScreen('countdownScreen');
       let count = 3;
       const countdownEl = document.getElementById('countdown');
@@ -292,7 +276,7 @@
           startPhotoFlash();
         }
       }, 1000);
-    }
+    });
 
     function startPhotoFlash() {
       showScreen('flashScreen');
@@ -302,7 +286,6 @@
       const flashImg = document.getElementById('flashImg');
       let index = 0;
 
-      // Flashes 5 photos over 6 seconds (1.2s each)
       const flashTimer = setInterval(() => {
         index++;
         if (index < photos.length) {
@@ -315,7 +298,6 @@
       }, 1200);
     }
 
-    /* --- FIREWORKS / CRACKERS ENGINE --- */
     const canvas = document.getElementById('fireworksCanvas');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
@@ -368,27 +350,31 @@
       const c1 = colors[Math.floor(Math.random() * colors.length)];
       const c2 = colors[Math.floor(Math.random() * colors.length)];
       for (let i = 0; i < 65; i++) {
-particles.push(new Particle(x, y, i % 2 === 0 ? c1 : c2));
-}
-}
-function launchBurst() {
-for (let i = 0; i < 4; i++) {
-setTimeout(() => {
-createExplosion(
-Math.random() * (canvas.width * 0.8) + canvas.width * 0.1,
-Math.random() * (canvas.height * 0.5) + canvas.height * 0.1
-);
-}, i * 250);
-}
-}
-setInterval(() => {
-if (fireworksActive) {
-createExplosion(
-Math.random() * (canvas.width * 0.85) + canvas.width * 0.075,
-Math.random() * (canvas.height * 0.55) + canvas.height * 0.08
-);
-}
-}, 900);
+        particles.push(new Particle(x, y, i % 2 === 0 ? c1 : c2));
+      }
+    }
+
+    function launchBurst() {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          createExplosion(
+            Math.random() * (canvas.width * 0.8) + canvas.width * 0.1,
+            Math.random() * (canvas.height * 0.5) + canvas.height * 0.1
+          );
+        }, i * 250);
+      }
+    }
+
+    document.getElementById('moreBtn').addEventListener('click', launchBurst);
+
+    setInterval(() => {
+      if (fireworksActive) {
+        createExplosion(
+          Math.random() * (canvas.width * 0.85) + canvas.width * 0.075,
+          Math.random() * (canvas.height * 0.55) + canvas.height * 0.08
+        );
+      }
+    }, 900);
 window.addEventListener('click', (e) => {
 if (fireworksActive && e.target.tagName !== 'BUTTON') {
 createExplosion(e.clientX, e.clientY);
