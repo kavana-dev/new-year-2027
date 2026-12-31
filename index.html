@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 ✨</title>
-  <!-- Confetti Library -->
-  <script src="https://jsdelivr.net"></script>
+  <title>Happy New Year 2027 ✨</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Outfit', sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+      background: radial-gradient(circle at bottom, #1b1035 0%, #090514 70%, #030108 100%);
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
@@ -23,137 +22,217 @@
       justify-content: center;
       align-items: center;
       text-align: center;
+      position: relative;
     }
 
-    /* PAGE 1: COUNTDOWN */
+    /* FULLSCREEN FIREWORKS CANVAS */
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* PAGE 1: GLOWING COUNTDOWN */
     #page1 {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.6s ease;
+      transition: all 0.6s ease;
     }
 
     .subtitle {
-      font-size: 1.1rem;
-      letter-spacing: 3px;
+      font-size: 1rem;
+      letter-spacing: 5px;
       text-transform: uppercase;
-      color: #a0a0c0;
-      margin-bottom: 20px;
+      color: #d4af37;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
     }
 
     #countdown {
-      font-size: 8rem;
+      font-size: 9.5rem;
       font-weight: 800;
-      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      background: linear-gradient(180deg, #fff7d6 0%, #ffd700 50%, #ff8c00 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: pulse 1s infinite;
+      filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+      animation: boomPulse 1s infinite;
     }
 
-    @keyframes pulse {
-      0% { transform: scale(0.8); opacity: 0.5; }
+    @keyframes boomPulse {
+      0% { transform: scale(0.75); opacity: 0.4; }
       50% { transform: scale(1.15); opacity: 1; }
-      100% { transform: scale(0.9); opacity: 0.8; }
+      100% { transform: scale(0.95); opacity: 0.85; }
     }
 
-    /* PAGE 2: REVEAL */
+    /* PAGE 2: LUXURY GLASS CARD */
     #page2 {
+      position: relative;
+      z-index: 2;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 25px;
-      max-width: 420px;
+      padding: 28px 24px;
+      max-width: 410px;
       width: 90%;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      background: rgba(18, 12, 36, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 215, 0, 0.35);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 180, 0, 0.15);
+      animation: cardPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.5); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    @keyframes cardPop {
+      0% { transform: scale(0.4) translateY(40px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .badge {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: #ffd700;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
     .hny-title {
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       font-weight: 800;
-      background: linear-gradient(90deg, #ff9ff3, #feca57, #ff6b6b);
+      line-height: 1.15;
+      background: linear-gradient(90deg, #fff5cc, #ffd700, #ff7eb3, #ffd700);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
-      animation: bounceText 1.2s ease infinite alternate;
+      animation: shine 3s linear infinite, floatTitle 2s ease-in-out infinite alternate;
+      margin-bottom: 18px;
     }
 
-    @keyframes bounceText {
-      from { transform: translateY(0px); }
-      to { transform: translateY(-6px); }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes floatTitle {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+
+    /* GLOWING PHOTO FRAME */
+    .photo-wrapper {
+      position: relative;
+      padding: 4px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffd700, #ff4d94, #00f2fe, #ffd700);
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(255, 77, 148, 0.35);
     }
 
     .photo-frame {
       width: 220px;
       height: 220px;
-      border-radius: 18px;
+      border-radius: 19px;
       overflow: hidden;
-      border: 3px solid rgba(255, 255, 255, 0.25);
-      margin-bottom: 18px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      background: #111;
     }
 
     .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.06);
     }
 
     .message {
-      font-size: 1rem;
-      line-height: 1.6;
-      color: #e0e0f0;
-      margin-bottom: 14px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #f0eaff;
+      margin-bottom: 16px;
     }
 
     .sign-off {
-      font-size: 0.95rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #ffd700;
+      margin-bottom: 18px;
+    }
+
+    /* INTERACTIVE CRACKER BUTTON */
+    .cracker-btn {
+      background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #feca57;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cracker-btn:active {
+      transform: scale(0.93);
     }
   </style>
 </head>
 <body>
 
-  <!-- SCREEN 1: 3-2-1 COUNTDOWN -->
+  <!-- FIREWORKS BACKGROUND -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- SCREEN 1: COUNTDOWN -->
   <div id="page1">
-    <div class="subtitle">Ready for 2027?</div>
+    <div class="subtitle">Get Ready For</div>
     <div id="countdown">3</div>
   </div>
 
-  <!-- SCREEN 2: PHOTO & MESSAGE -->
+  <!-- SCREEN 2: CELEBRATION CARD -->
   <div id="page2">
-    <div class="hny-title">Happy New Year 2027! ✨</div>
-    
-    <div class="photo-frame">
-      <!-- Replace 'us.jpg' with your actual photo file name -->
-      <img src="us.jpg" alt="Us" />
+    <div class="badge">✨ Chapter 2027 ✨</div>
+    <div class="hny-title">Happy New Year!</div>
+
+    <div class="photo-wrapper">
+      <div class="photo-frame">
+        <!-- Make sure your photo file in the folder is named us.jpg -->
+        <img src="us.jpg" alt="Us" />
+      </div>
     </div>
 
     <p class="message">
-      <!-- Edit your custom message below -->
-      Thank you for making 2026 so special. Can’t wait for all our new memories, late-night talks, and adventures together in 2027! ❤️
+      Thank you for making 2026 my favorite year yet. Here’s to more late-night laughs, crazy adventures, and growing together in 2027! ❤️
     </p>
 
-    <div class="sign-off">— Yours always</div>
+    <div class="sign-off">— Forever yours</div>
+
+    <button class="cracker-btn" onclick="launchBurst()">🎆 Pop More Crackers</button>
   </div>
 
   <script>
+    /* --- 1. COUNTDOWN LOGIC --- */
     let count = 3;
     const countdownEl = document.getElementById('countdown');
     const page1 = document.getElementById('page1');
     const page2 = document.getElementById('page2');
+    let fireworksActive = false;
 
     const timer = setInterval(() => {
       count--;
@@ -162,19 +241,469 @@
       } else {
         clearInterval(timer);
         page1.style.opacity = '0';
+        page1.style.transform = 'scale(1.3)';
         setTimeout(() => {
           page1.style.display = 'none';
           page2.style.display = 'flex';
-          // Trigger celebration confetti
-          confetti({
-            particleCount: 120,
-            spread: 80,
-            origin: { y: 0.6 }
-          });
+          fireworksActive = true;
+          launchBurst();
         }, 500);
       }
     }, 1000);
-  </script>
 
+    /* --- 2. REALISTIC FIREWORKS / CRACKERS ENGINE --- */
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    const colors = ['#ffd700', '#ff4d94', '#00f2fe', '#ff9f43', '#a29bfe', '#55efc4', '#ffffff'];
+    let particles = [];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.018 + 0.012;
+        this.gravity = 0.06;
+        this.size = Math.random() * 2.8 + 1.2;
+      }
+
+      update() {
+        this.vx *= 0.97;
+        this.vy *= 0.97;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createExplosion(x, y) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const secondaryColor = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 65; i++) {
+        particles.push(new Particle(x, y, i % 2 === 0 ? color : secondaryColor));
+      }
+    }
+
+    function launchBurst() {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+          const y = Math.random() * (canvas.height * 0.5) + canvas.height * 0.1;
+          createExplosion(x, y);
+        }, i * 250);
+      }
+    }
+
+    // Automatic continuous crackers after countdown finishes
+    setInterval(() => {
+      if (fireworksActive) {
+        const x = Math.random() * (canvas.width * 0.85) + canvas.width * 0.075;
+        const y = Math.random() * (canvas.height * 0.55) + canvas.height * 0.08;
+        createExplosion(x, y);
+      }
+    }, 900);
+
+    // Allow tapping anywhere on the background to pop crackers
+    window.addEventListener('click', (e) => {
+      if (fireworksActive && e.target.tagName !== 'BUTTON') {
+        createExplosion(e.clientX, e.clientY);
+      }
+    });
+
+    function animate() {
+      ctx.fillStyle = 'rgba(9, 5, 20, 0.22)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ✨</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at bottom, #1b1035 0%, #090514 70%, #030108 100%);
+      color: #ffffff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* FULLSCREEN FIREWORKS CANVAS */
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* PAGE 1: GLOWING COUNTDOWN */
+    #page1 {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.6s ease;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    }
+
+    #countdown {
+      font-size: 9.5rem;
+      font-weight: 800;
+      background: linear-gradient(180deg, #fff7d6 0%, #ffd700 50%, #ff8c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+      animation: boomPulse 1s infinite;
+    }
+
+    @keyframes boomPulse {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      50% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.85; }
+    }
+
+    /* PAGE 2: LUXURY GLASS CARD */
+    #page2 {
+      position: relative;
+      z-index: 2;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      max-width: 410px;
+      width: 90%;
+      background: rgba(18, 12, 36, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 215, 0, 0.35);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 180, 0, 0.15);
+      animation: cardPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.4) translateY(40px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .badge {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: #ffd700;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hny-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #fff5cc, #ffd700, #ff7eb3, #ffd700);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s linear infinite, floatTitle 2s ease-in-out infinite alternate;
+      margin-bottom: 18px;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes floatTitle {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+
+    /* GLOWING PHOTO FRAME */
+    .photo-wrapper {
+      position: relative;
+      padding: 4px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffd700, #ff4d94, #00f2fe, #ffd700);
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(255, 77, 148, 0.35);
+    }
+
+    .photo-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 19px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.06);
+    }
+
+    .message {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #f0eaff;
+      margin-bottom: 16px;
+    }
+
+    .sign-off {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #ffd700;
+      margin-bottom: 18px;
+    }
+
+    /* INTERACTIVE CRACKER BUTTON */
+    .cracker-btn {
+      background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cracker-btn:active {
+      transform: scale(0.93);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIREWORKS BACKGROUND -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- SCREEN 1: COUNTDOWN -->
+  <div id="page1">
+    <div class="subtitle">Get Ready For</div>
+    <div id="countdown">3</div>
+  </div>
+
+  <!-- SCREEN 2: CELEBRATION CARD -->
+  <div id="page2">
+    <div class="badge">✨ Chapter 2027 ✨</div>
+    <div class="hny-title">Happy New Year!</div>
+
+    <div class="photo-wrapper">
+      <div class="photo-frame">
+        <!-- Make sure your photo file in the folder is named us.jpg -->
+        <img src="us.jpg" alt="Us" />
+      </div>
+    </div>
+
+    <p class="message">
+      Thank you for making 2026 my favorite year yet. Here’s to more late-night laughs, crazy adventures, and growing together in 2027! ❤️
+    </p>
+
+    <div class="sign-off">— Forever yours</div>
+
+    <button class="cracker-btn" onclick="launchBurst()">🎆 Pop More Crackers</button>
+  </div>
+
+  <script>
+    /* --- 1. COUNTDOWN LOGIC --- */
+    let count = 3;
+    const countdownEl = document.getElementById('countdown');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    let fireworksActive = false;
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownEl.textContent = count;
+      } else {
+        clearInterval(timer);
+        page1.style.opacity = '0';
+        page1.style.transform = 'scale(1.3)';
+        setTimeout(() => {
+          page1.style.display = 'none';
+          page2.style.display = 'flex';
+          fireworksActive = true;
+          launchBurst();
+        }, 500);
+      }
+    }, 1000);
+
+    /* --- 2. REALISTIC FIREWORKS / CRACKERS ENGINE --- */
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    const colors = ['#ffd700', '#ff4d94', '#00f2fe', '#ff9f43', '#a29bfe', '#55efc4', '#ffffff'];
+    let particles = [];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.018 + 0.012;
+        this.gravity = 0.06;
+        this.size = Math.random() * 2.8 + 1.2;
+      }
+
+      update() {
+        this.vx *= 0.97;
+        this.vy *= 0.97;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createExplosion(x, y) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const secondaryColor = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 65; i++) {
+        particles.push(new Particle(x, y, i % 2 === 0 ? color : secondaryColor));
+      }
+    }
+
+    function launchBurst() {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+          const y = Math.random() * (canvas.height * 0.5) + canvas.height * 0.1;
+          createExplosion(x, y);
+        }, i * 250);
+      }
+    }
+
+    // Automatic continuous crackers after countdown finishes
+    setInterval(() => {
+      if (fireworksActive) {
+        const x = Math.random() * (canvas.width * 0.85) + canvas.width * 0.075;
+        const y = Math.random() * (canvas.height * 0.55) + canvas.height * 0.08;
+        createExplosion(x, y);
+      }
+    }, 900);
+
+    // Allow tapping anywhere on the background to pop crackers
+    window.addEventListener('click', (e) => {
+      if (fireworksActive && e.target.tagName !== 'BUTTON') {
+        createExplosion(e.clientX, e.clientY);
+      }
+    });
+
+    function animate() {
+      ctx.fillStyle = 'rgba(9, 5, 20, 0.22)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
 </body>
 </html>
